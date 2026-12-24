@@ -11,8 +11,10 @@
 <meta name="theme-color" content="#0c0a2a">
 <link rel="icon" href="icon.png">
 <style>
+@font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-500-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-500-normal.woff2) format('woff2');font-weight:500;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2600-27BF}
 @font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2) format('woff2');font-weight:500;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2600-27BF}
 @font-face{font-family:Rubik;src:url(fonts/rubik-latin-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2600-27BF}
 *{box-sizing:border-box}
@@ -42,7 +44,7 @@ body{-webkit-user-select:none;user-select:none}
 .brand{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .brand img{height:104px;width:auto;background:#fff;border-radius:20px;padding:7px 11px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
 .brand .bt{text-align:right;line-height:1.25}
-.brand .bt small{display:block;font-size:14px;font-weight:500;color:#cfc8f2}
+.brand .bt small{display:block;font-size:14px;font-weight:400;color:#cfc8f2}
 .brand .bt b{display:block;font-size:23px;font-weight:700;color:#fff}
 .kicker{display:inline-flex;align-items:center;gap:8px;margin:16px 0 0;background:rgba(255,209,102,.15);border:1px solid rgba(255,209,102,.45);color:#ffe08a;border-radius:999px;padding:6px 16px;font-size:15px;font-weight:700}
 h1{font-size:clamp(42px,9vw,78px);line-height:1.02;letter-spacing:-.5px;margin:10px 0 6px;font-weight:700;text-shadow:0 6px 26px rgba(0,0,0,.4)}
@@ -54,7 +56,7 @@ h1 span{background:linear-gradient(90deg,#ffd166,#ff9bd0 55%,#8ce7ff);-webkit-ba
 .chips li i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;vertical-align:1px}
 .namebox{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px auto 16px}
 .namebox label{font-size:14.5px;font-weight:700;color:#ffe08a}
-.namebox input{width:min(340px,100%);background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:11px 20px;font:500 18px Rubik,Arial;text-align:center;outline:none}
+.namebox input{width:min(340px,100%);background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:11px 20px;font:400 18px Rubik,Arial;text-align:center;outline:none}
 .namebox input:focus{border-color:#ffd166;box-shadow:0 0 0 3px rgba(255,209,102,.22)}
 .namebox input::placeholder{color:rgba(255,255,255,.45)}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -68,7 +70,7 @@ h1 span{background:linear-gradient(90deg,#ffd166,#ff9bd0 55%,#8ce7ff);-webkit-ba
 .how div{background:rgba(8,6,30,.42);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.65;color:#e7e3fb}
 .how b{color:#ffe08a}
 .credit{margin:18px 0 0;font-size:19px;font-weight:700;color:#fff}
-.credit small{display:block;font-size:13.5px;font-weight:500;color:#bdb5e8;margin-top:4px}
+.credit small{display:block;font-size:13.5px;font-weight:400;color:#bdb5e8;margin-top:4px}
 /* ---------- HUD ---------- */
 #hud{position:fixed;top:10px;right:10px;left:10px;display:flex;gap:8px;align-items:flex-start;z-index:10;pointer-events:none;flex-wrap:wrap}
 #hud .box{background:rgba(14,10,44,.82);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 14px;font-weight:700;font-size:15px;backdrop-filter:blur(6px);pointer-events:auto;color:#fff}

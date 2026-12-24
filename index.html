@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>עולם השפה העברית · שבוע השפה העברית · אשלים אופקים</title>
+<meta name="description" content="עולם VR לשבוע השפה העברית בבית הספר הממלכתי לתקשורת אשלים, אופקים: בית הדפוס של אליעזר בן־יהודה, גן הניבים, סדנת האותיות וגשר ההפכים. יוצר האפליקציה: אשר נחמני.">
+<meta property="og:title" content="עולם השפה העברית · אשלים אופקים">
+<meta property="og:description" content="עולם VR לשבוע השפה העברית: אליעזר בן־יהודה, מילים שחידש, ניבים וביטויים, סדנת אותיות וגשר הפכים – עם תעודת אלוף/ת השפה.">
+<meta property="og:image" content="og.jpg">
+<meta name="theme-color" content="#0c0a2a">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-500-normal.woff2) format('woff2');font-weight:500;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-500-normal.woff2) format('woff2');font-weight:500;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2600-27BF}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF,U+2600-27BF}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c0a2a;color:#fff;font-family:Rubik,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{-webkit-user-select:none;user-select:none}
+#stage{position:fixed;inset:0;touch-action:none}
+#stage canvas{display:block;touch-action:none}
+[hidden]{display:none!important}
+#loading{position:fixed;inset:0;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;z-index:60;background:radial-gradient(120% 90% at 50% 0%,#2b1a63 0%,#0c0a2a 70%);color:#fff;font-size:20px;font-weight:700;padding:20px;text-align:center}
+#loading .spin{width:46px;height:46px;border-radius:50%;border:5px solid rgba(255,255,255,.18);border-top-color:#ffd166;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ---------- start screen ---------- */
+#start{position:fixed;inset:0;z-index:20;overflow:auto;background:
+ radial-gradient(1.5px 1.5px at 12% 18%,rgba(255,255,255,.9) 50%,transparent 51%),
+ radial-gradient(1.2px 1.2px at 84% 12%,rgba(255,255,255,.8) 50%,transparent 51%),
+ radial-gradient(1.6px 1.6px at 68% 30%,rgba(255,255,255,.65) 50%,transparent 51%),
+ radial-gradient(1.2px 1.2px at 28% 64%,rgba(255,255,255,.7) 50%,transparent 51%),
+ radial-gradient(1.4px 1.4px at 92% 58%,rgba(255,255,255,.75) 50%,transparent 51%),
+ radial-gradient(1.3px 1.3px at 40% 12%,rgba(255,255,255,.6) 50%,transparent 51%),
+ radial-gradient(circle at 82% 100%,rgba(255,150,86,.5),transparent 46%),
+ radial-gradient(circle at 8% 92%,rgba(90,70,220,.5),transparent 44%),
+ linear-gradient(170deg,#141046 0%,#2a1a63 48%,#63306e 100%)}
+#start .deco{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#start .deco b{position:absolute;font-weight:700;color:#ffe6a8;opacity:.10;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(-14px) rotate(-6deg)}to{transform:translateY(16px) rotate(8deg)}}
+#start .card{position:relative;max-width:760px;margin:0 auto;padding:26px 18px 34px;text-align:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.brand img{height:104px;width:auto;background:#fff;border-radius:20px;padding:7px 11px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.brand .bt{text-align:right;line-height:1.25}
+.brand .bt small{display:block;font-size:14px;font-weight:500;color:#cfc8f2}
+.brand .bt b{display:block;font-size:23px;font-weight:700;color:#fff}
+.kicker{display:inline-flex;align-items:center;gap:8px;margin:16px 0 0;background:rgba(255,209,102,.15);border:1px solid rgba(255,209,102,.45);color:#ffe08a;border-radius:999px;padding:6px 16px;font-size:15px;font-weight:700}
+h1{font-size:clamp(42px,9vw,78px);line-height:1.02;letter-spacing:-.5px;margin:10px 0 6px;font-weight:700;text-shadow:0 6px 26px rgba(0,0,0,.4)}
+h1 span{background:linear-gradient(90deg,#ffd166,#ff9bd0 55%,#8ce7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:610px;margin:10px auto 14px;font-size:clamp(16px,2.2vw,19px);line-height:1.55;color:#ddd8f7}
+.lead b{color:#ffe08a;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;list-style:none;margin:0 auto 16px;padding:0;max-width:640px}
+.chips li{font-size:14px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 12px}
+.chips li i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;vertical-align:1px}
+.namebox{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px auto 16px}
+.namebox label{font-size:14.5px;font-weight:700;color:#ffe08a}
+.namebox input{width:min(340px,100%);background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:11px 20px;font:500 18px Rubik,Arial;text-align:center;outline:none}
+.namebox input:focus{border-color:#ffd166;box-shadow:0 0 0 3px rgba(255,209,102,.22)}
+.namebox input::placeholder{color:rgba(255,255,255,.45)}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.big{border:0;border-radius:999px;padding:16px 34px;font:700 22px Rubik,Arial;cursor:pointer;box-shadow:0 6px 0 #b57f12,0 16px 30px rgba(0,0,0,.3);background:linear-gradient(180deg,#ffe08a,#ffc44d);color:#25164a;transition:transform .12s}
+.big.alt{background:rgba(255,255,255,.94);color:#2a1b5e;box-shadow:0 6px 0 #9d94c8,0 16px 30px rgba(0,0,0,.28)}
+.big:active{transform:translateY(4px)}
+.big:focus-visible,.hbtns button:focus-visible,#card button:focus-visible{outline:3px solid #8ce7ff;outline-offset:3px}
+#status{min-height:22px;margin:10px 0 0;font-size:15px;color:#cfc8f2}
+.how{display:grid;grid-template-columns:1fr;gap:10px;text-align:right;margin:16px auto 0;max-width:640px}
+@media(min-width:640px){.how{grid-template-columns:1fr 1fr}}
+.how div{background:rgba(8,6,30,.42);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.65;color:#e7e3fb}
+.how b{color:#ffe08a}
+.credit{margin:18px 0 0;font-size:19px;font-weight:700;color:#fff}
+.credit small{display:block;font-size:13.5px;font-weight:500;color:#bdb5e8;margin-top:4px}
+/* ---------- HUD ---------- */
+#hud{position:fixed;top:10px;right:10px;left:10px;display:flex;gap:8px;align-items:flex-start;z-index:10;pointer-events:none;flex-wrap:wrap}
+#hud .box{background:rgba(14,10,44,.82);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 14px;font-weight:700;font-size:15px;backdrop-filter:blur(6px);pointer-events:auto;color:#fff}
+#hud .hbtns{margin-inline-start:auto;display:flex;gap:6px;pointer-events:auto}
+#hud .hbtns button{white-space:nowrap;background:rgba(14,10,44,.84);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:12px;font:700 15px Rubik,Arial;padding:9px 13px;cursor:pointer}
+#hud .hbtns button:hover{background:#2a1b5e}
+#hBadges b{color:#ffd166}
+/* ---------- bottom task card ---------- */
+#card{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 20px));max-height:56vh;overflow:auto;background:#fff9ec;color:#1b1245;border-radius:22px;padding:14px 20px 14px;z-index:15;border-top:8px solid var(--ac,#ffd166);box-shadow:0 14px 46px rgba(0,0,0,.45)}
+#cTitle{margin:0;font-size:19px;font-weight:700;color:#1b1245}
+#cTitle span{color:#7c3aed}
+#cText{margin:5px 0 10px;font-size:17px;line-height:1.5}
+#cText .hint{display:block;font-size:14.5px;color:#61588f;margin-top:3px}
+#cOpts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#cOpts button{flex:1 1 28%;min-width:110px;background:#fff;border:2px solid #cfc4f2;border-radius:14px;padding:11px 10px;font:700 20px Rubik,Arial;color:#2a1b5e;cursor:pointer;transition:transform .1s,background .15s}
+#cOpts button:hover{background:#fff4d6;border-color:#f0a500}
+#cOpts button.ok{background:#16a34a;border-color:#15803d;color:#fff}
+#cOpts button.bad{background:#dc2626;border-color:#b91c1c;color:#fff}
+#cOpts button.off{opacity:.45;pointer-events:none}
+#cOpts.letters button{flex:0 0 auto;min-width:64px;font-size:28px;padding:10px 16px}
+#cFeed{margin-top:9px;font-size:16px;font-weight:700;line-height:1.45;min-height:0}
+#cFeed.ok{color:#15803d}
+#cFeed.bad{color:#b91c1c}
+#cNext{margin-top:12px;width:100%;border:0;border-radius:14px;padding:13px;background:#2a1b5e;color:#fff;font:700 18px Rubik,Arial;cursor:pointer}
+#cNext:hover{background:#3b2680}
+#toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#ffd166;color:#25164a;font-weight:700;font-size:17px;border-radius:999px;padding:9px 24px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+#helpCard{position:fixed;top:60px;left:10px;width:min(380px,calc(100vw - 20px));background:rgba(13,9,38,.95);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:13px 16px;font-size:14px;line-height:1.75;z-index:26;color:#e9e5ff}
+#helpCard b{color:#ffd166}
+#helpCard h3{margin:0 0 6px;font-size:16px}
+#err{position:fixed;left:8px;bottom:8px;z-index:99;max-width:80vw;background:#3b0b0b;color:#ffd7d7;font:13px/1.4 monospace;padding:8px 10px;border-radius:8px;white-space:pre-wrap;direction:ltr;text-align:left}
+body.xr #hud,body.xr #card,body.xr #toast,body.xr #helpCard{display:none!important}
+body.xr #start{display:none!important}
+@media(max-width:600px){
+  #hud .box{font-size:13px;padding:6px 10px}
+  #hud .hbtns button{font-size:13px;padding:7px 9px}
+  #cText{font-size:15.5px}
+  #cOpts button{font-size:18px}
+}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="loading"><div class="spin"></div><div id="loadTxt">טוען את עולם השפה העברית…</div></div>
+
+<main id="start" hidden>
+  <div class="deco" aria-hidden="true">
+    <b style="top:8%;right:6%;font-size:110px">א</b>
+    <b style="top:24%;left:5%;font-size:84px;animation-delay:-2s">ב</b>
+    <b style="bottom:10%;right:11%;font-size:74px;animation-delay:-4s">ש</b>
+    <b style="bottom:18%;left:9%;font-size:96px;animation-delay:-1s">ת</b>
+    <b style="top:46%;left:2%;font-size:56px;animation-delay:-3s">ם</b>
+    <b style="top:3%;left:24%;font-size:60px;animation-delay:-5s">ל</b>
+  </div>
+  <div class="card">
+    <div class="brand">
+      <img src="ashalim-logo.png" alt="לוגו בית הספר הממלכתי לתקשורת אשלים, אופקים">
+      <div class="bt"><small>בית הספר הממלכתי לתקשורת</small><b>„אשלים” · אופקים</b></div>
+    </div>
+    <div class="kicker">שבוע השפה העברית · תשפ״ז</div>
+    <h1>עולם השפה <span>העברית</span></h1>
+    <p class="lead">מסע למידה במציאות מדומה: <b>בית הדפוס של אליעזר בן־יהודה</b>, <b>גן הניבים</b>, <b>סדנת האותיות</b> ו<b>גשר ההפכים</b> — אוספים אותות, מגלים מילים ואוספים תעודת <b>אלוף/ת השפה העברית</b>.</p>
+    <ul class="chips">
+      <li><i style="background:#6fb1ff"></i>בית הדפוס</li>
+      <li><i style="background:#7ddc8f"></i>גן הניבים</li>
+      <li><i style="background:#ffb454"></i>סדנת האותיות</li>
+      <li><i style="background:#b79bff"></i>גשר ההפכים</li>
+      <li><i style="background:#ffd166"></i>תעודת אלוף/ת השפה</li>
+    </ul>
+    <div class="namebox">
+      <label for="nameIn">מה שמך? (יופיע על התעודה)</label>
+      <input id="nameIn" type="text" maxlength="24" autocomplete="off" placeholder="לדוגמה: נועה" aria-label="שם התלמיד או התלמידה">
+    </div>
+    <div class="btns">
+      <button id="btnVR" class="big" hidden>🥽 כניסה למציאות מדומה</button>
+      <button id="btnScreen" class="big alt">👀 כניסה בלי משקפיים</button>
+    </div>
+    <p id="status" role="status"></p>
+    <div class="how">
+      <div><b>במשקפי VR:</b> מכוונים קרן为重点 • הדק = בחירה • מכוונים לרצפה והדק = קפיצה למקום • ג׳ויסטיק ימין = סיבוב • כפתור A = התחנה הבאה</div>
+      <div><b>במסך:</b> גוררים להסתכל • WASD או לחצו על הרצפה כדי ללכת • לוחצים על התשובות בכרטיס התחתון או בעולם • N = התחנה הבאה</div>
+    </div>
+    <p class="credit">יוצר האפליקציה: אשר נחמני<small>רפרנט חשיבה מחשובית ורובוטיקה · מדריך תקשוב מחוז דרום</small></p>
+  </div>
+</main>
+
+<div id="hud" hidden>
+  <div class="box" id="hBadges"></div>
+  <div class="box" id="hWhere"></div>
+  <div class="hbtns">
+    <button id="bNext">התחנה הבאה ◀</button>
+    <button id="bSound" aria-label="צליל">🔊</button>
+    <button id="bHelp" aria-label="עזרה">?</button>
+  </div>
+</div>
+
+<section id="card" hidden aria-live="polite">
+  <h3 id="cTitle"></h3>
+  <p id="cText"></p>
+  <div id="cOpts"></div>
+  <div id="cFeed"></div>
+  <button id="cNext" hidden></button>
+</section>
+
+<div id="toast" style="opacity:0" role="status"></div>
+
+<div id="helpCard" hidden>
+  <h3>איך משחקים?</h3>
+  <b>במשקפי VR:</b> מכוונים לקרן • הדק = בחירה • מכוונים לרצפה והדק = קפיצה למקום • ג׳ויסטיק ימין = סיבוב • A = התחנה הבאה • B = התחנה הקודמת<br>
+  <b>במסך:</b> גוררים להסתכל • WASD/חצים להליכה • לחיצה על הרצפה = הליכה לשם • N = התחנה הבאה • P = הקודמת • M = צליל • 1–4 = תחנה • 0 = התעודה<br>
+  <b>בכל תחנה:</b> קוראים את השאלה ובוחרים את התשובה הנכונה מבין שלוש האפשרויות. בכל תשובה נכונה מקבלים אות. אחרי 4 אותות ממתינה התעודה בבמה שליד במה המרכזית.
+</div>
+<div id="err" hidden></div>
+
+<script>
+window.addEventListener('error',function(e){var b=document.getElementById('err');if(!b)return;b.hidden=false;b.textContent='Error: '+(e.message||e.error||'unknown')+' @ '+(e.filename||'')+':'+(e.lineno||'');});
+window.addEventListener('unhandledrejection',function(e){var b=document.getElementById('err');if(!b)return;b.hidden=false;b.textContent='Promise error: '+((e.reason&&e.reason.message)||e.reason||'unknown');});
+</script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

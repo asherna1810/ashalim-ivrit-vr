@@ -393,7 +393,7 @@ const flowerCols = [0xff7eb6, 0xffd166, 0x8ce7ff, 0xb79bff, 0xffa94d];
 function bush(x, z, s = 1) {
   mesh(world, G.ico, lam(0x2f613f, { flatShading: true }), x, 0.26 * s, z, 0.5 * s, 0.38 * s, 0.5 * s, Math.random() * 3);
   mesh(world, G.ico, lam(0x3d7a52, { flatShading: true }), x + 0.38 * s, 0.22 * s, z + 0.12 * s, 0.36 * s, 0.3 * s, 0.36 * s, Math.random() * 3);
-  for (let i = 0; i < 3; i++) mesh(world, G.sph, bas(flowerCols[(i + (x * 7 | 0)) % flowerCols.length]), x + (Math.random() - .5) * 0.8 * s, 0.42 * s + Math.random() * .12, z + (Math.random() - .5) * 0.8 * s, 0.06 * s, 0.06 * s, 0.06 * s);
+  for (let i = 0; i < 3; i++) mesh(world, G.sph, bas(flowerCols[((i + (x * 7 | 0)) % flowerCols.length + flowerCols.length) % flowerCols.length]), x + (Math.random() - .5) * 0.8 * s, 0.42 * s + Math.random() * .12, z + (Math.random() - .5) * 0.8 * s, 0.06 * s, 0.06 * s, 0.06 * s);
 }
 function lampPost(x, z, h = 2.6, rgb = '255,214,140', col = 0xffe2a8) {
   const g = new THREE.Group(); g.position.set(x, 0, z); world.add(g);

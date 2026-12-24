@@ -1453,7 +1453,7 @@ async function selfTest() {
 
 async function boot() {
   try {
-    try { await document.fonts.load('700 40px Rubik', 'אבגדה'); await document.fonts.load('500 40px Rubik', 'אבגדה'); await document.fonts.ready; } catch (e) {}
+    try { await document.fonts.load('400 40px Rubik', 'אבגדה'); await document.fonts.load('700 40px Rubik', 'אבגדה'); await document.fonts.load('500 40px Rubik', 'אבגדה'); await document.fonts.ready; } catch (e) {}
     await loadLogo();
     $('#loadTxt').textContent = 'בונה את הכיכר, הגן והגשר…';
     initWorld();

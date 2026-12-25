@@ -1,7 +1,7 @@
 // ============================================================================
 //  עולם השפה העברית · שבוע השפה העברית · בית הספר הממלכתי לתקשורת „אשלים”, אופקים
 //  WebXR (Meta Quest / משקפי VR) + מסך מחשב וטלפון
-//  יוצר האפליקציה: אשר נחמני · רפרנט חשיבה מחשובית ורובוטיקה · מדריך תקשוב מחוז דרום
+//  יוצר האפליקציה: אשר נחמני · רפרנט חשיבה מחשובית ורובוטיקה · מדריך תקשוב מחוז דרום · מורה בבית הספר „אשלים” אופקים
 //  כל המודלים נבנים בקוד; הצלילים נוצרים בדפדפן (Web Audio). אין דרישת רשת חוץ.
 // ============================================================================
 import * as THREE from 'three';
@@ -15,6 +15,29 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const EYE = 1.58;
 
 const state = { mode: 'loading', cur: -1, badges: 0, stars: 0, certified: false, sound: true, name: '', time: 0, fireworks: 0, started: false };
+
+
+// ---------------------------------------------------------------- vocalization
+const NIK_WORDS = {"את":"אֶת","השפה":"הַשָּׂפָה","העברית":"הָעִבְרִית","בן":"בֶּן","יהודה":"יְהוּדָה","על":"עַל","אשלים":"אֲשָׁלִים","עולם":"עוֹלָם","בית":"בַּיִת","אופקים":"אֳפָקִים","של":"שֶׁל","הספר":"הַסֵּפֶר","אליעזר":"אֱלִיעֶזֶר","האותיות":"הָאוֹתִיּוֹת","הדפוס":"הַדְּפוּס","תחנה":"תַּחֲנָה","התחנה":"הַתַּחֲנָה","הניבים":"הַנִּיבִים","ההפכים":"הַהֲפָכִים","חידש":"חִדֵּשׁ","סדנת":"סַדְנַת","מילה":"מִלָּה","התעודה":"הַתְּעוּדָה","הבאה":"הַבָּאָה","הממלכתי":"הַמַּמְלַכְתִּי","לתקשורת":"לְתִקְשׁוֹרֶת","גן":"גַּן","או":"אוֹ","אלוף":"אַלּוּף","שבוע":"שָׁבוּעַ","יוצר":"יוֹצֵר","האפליקציה":"הָאַפְּלִיקַצְיָה","אשר":"אָשֵׁר","נחמני":"נַחְמָנִי","בבית":"בְּבֵית","אותות":"אוֹתוֹת","גשר":"גֶּשֶׁר","במשקפי":"בְּמִשְׁקְפֵי","הצבי":"הַצְּבִי","השלימו":"הַשְׁלִימוּ","מה":"מָה","תעודת":"תְּעוּדַת","מתוך":"מִתּוֹךְ","מדומה":"מְדֻמָּה","כל":"כָּל","המילים":"הַמִּלִּים","במסך":"בַּמָּסָךְ","איזו":"אֵיזוֹ","ונקלטה":"וְנִקְלְטָה","בשפה":"בַּשָּׂפָה","הניב":"הַנִּיב","ההפך":"הַהֵפֶךְ","במת":"בָּמַת","הכוכב":"הַכּוֹכָב","האות":"הָאוֹת","לא":"לֹא","תחנות":"תַּחֲנוֹת","לשבוע":"לִשְׁבוּעַ","אות":"אוֹת","המילה":"הַמִּלָּה","מכוונים":"מְכַוְּנִים","עיתון":"עִתּוֹן","מילים":"מִלִּים","מכשיר":"מַכְשִׁיר","לוחצים":"לוֹחֲצִים","משקפי":"מִשְׁקְפֵי","ניבים":"נִיבִים","גלידה":"גְּלִידָה","משקפת":"מִשְׁקֶפֶת","הוא":"הוּא","סוף":"סוֹף","ממתינה":"מַמְתִּינָה","הושלמה":"הֻשְׁלְמָה","נסו":"נַסּוּ","שוב":"שׁוּב","האתר":"הָאֲתָר","מוכן":"מוּכָן","כניסה":"כְּנִיסָה","רפרנט":"רֶפֶרֶנְט","חשיבה":"חֲשִׁיבָה","מחשובית":"מַחְשׁוֹבִית","ורובוטיקה":"וְרוֹבּוֹטִיקָה","מדריך":"מַדְרִיךְ","תקשוב":"תִּקְשׁוּב","מחוז":"מָחוֹז","דרום":"דָּרוֹם","מורה":"מוֹרֶה","מילון":"מִלּוֹן","ברוכים":"בְּרוּכִים","הבאים":"הַבָּאִים","וביטויים":"וּבִטּוּיִם","אחרי":"אַחֲרֵי","הדק":"הַדֶּק","גוררים":"גּוֹרְרִים","הרצפה":"הָרִצְפָּה","שחידש":"שֶׁחִדֵּשׁ","גם":"גַּם","מן":"מִן","עם":"עִם","ראשו":"רֹאשׁוֹ","לפי":"לְפִי","הסדר":"הַסֵּדֶר","שלך":"שֶׁלְּךָ","השלמת":"הִשְׁלַמְתְּ","וגשר":"וְגֶשֶׁר","כעולם":"כְּעוֹלָם","מציאות":"מְצִיאוּת","כדי":"כְּדֵי","להיכנס":"לְהִכָּנֵס","עכשיו":"עַכְשָׁו","למציאות":"לִמְצִיאוּת","פתחו":"פִּתְחוּ","כפתור":"כַּפְתּוֹר","במצב":"בְּמַצָּב","תלת":"תְּלַת","ממד":"מֵמַד","אבגדה":"אַבְגָּדָה","בדפדפן":"בַּדַּפְדְּפָן","ארבע":"אַרְבַּע","חמישה":"חֲמִשָּׁה","העולם":"הָעוֹלָם","משלימים":"מַשְׁלִימִים","בונים":"בּוֹנִים","אחר":"אַחֵר","מוצאים":"מוֹצְאִים","ההפוכה":"הַהֲפוּכָה","בעולם":"בָּעוֹלָם","מחכה":"מְחַכָּה","הבמה":"הַבָּמָה","לקרן":"לַקֶּרֶן","לחיצה":"לְחִיצָה","אבחמץ":"אַבְחָמֵץ","קינוח":"קִנּוּחַ","קפוא":"קָפוּא","ומתוק":"וּמָתוֹק","הוציא":"הוֹצִיא","לאור":"לָאוֹר","משלו":"מִשֶּׁלּוֹ","בעברית":"בְּעִבְרִית","רכבת":"רַכֶּבֶת","חליקה":"חֲלִיקָה","השורש":"הַשֹּׁרֶשׁ","מגבת":"מַגֶּבֶת","בו":"בּוֹ","שמקרב":"שֶׁמְּקָרֵב","למרחק":"לְמֶרְחָק","הכובע":"הַכּוֹבַע","הודה":"הוֹדָה","הקרח":"הַקֶּרַח","התחילו":"הִתְחִילוּ","יצא":"יָצָא","התרגש":"הִתְרַגֵּשׁ","מאוד":"מְאֹד","הפיל":"הִפִּיל","הבין":"הֵבִין","השור":"הַשּׁוֹר","הבעיה":"הַבְּעָיָה","טמן":"טָמַן","התעלם":"הִתְעַלֵּם","בחול":"בַּחוֹל","בונה":"בּוֹנָה","חידוש":"חִדּוּשׁ","זה":"זֶה","מגהץ":"מַגְהֵץ","קמטים":"קִמְטִים","קטן":"קָטָן","ניב":"נִיב","עברית":"עִבְרִית","הפך":"הֵפֶךְ","בין":"בֵּין","שאלה":"שְׁאֵלָה","נכון":"נָכוֹן","נורא":"נוֹרָא","התשובה":"הַתְּשׁוּבָה","הנכונה":"הַנְּכוֹנָה","רמז":"רֶמֶז","זאת":"זֹאת","מימין":"מִיָּמִין","לשמאל":"לִשְׂמֹאל","בחרו":"בַּחֲרוּ","שלכם":"שֶׁלָּכֶם","לקבלת":"לִקְבָלַת","המשלמת":"הַמַּשְׁלִימָה","אחרונות":"אַחֲרוֹנוֹת","השאלה":"הַשְּׁאֵלָה","ליד":"לְיַד","הראשונה":"הָרִאשׁוֹנָה","הבא":"הַבָּא","הקודמת":"הַקּוֹדֶמֶת","חוזרים":"חוֹזְרִים","הכיכר":"הַכִּכָּר","המרכזית":"הַמֶּרְכָּזִית","המדליה":"הַמֶּדַלְיָה","מופיעה":"מוֹפִיעָה","הסתכלו":"הִסְתַּכְּלוּ","קדימה":"קָדִימָה","עדיין":"עֲדַיִן","שנותרו":"שֶׁנּוֹתְרוּ","הושלמו":"הֻשְׁלְמוּ","תלמיד":"תַּלְמִיד","התלמיד":"הַתַּלִּיד","התלמידה":"הַתַּלְמִידָה","תאריך":"תַּאֲרִיךְ","מוענקת":"מֻעֲנֶקֶת","מוענק":"מֻעֲנָק","עוד":"עוֹד","הממתינה":"הַמַּמְתִּינָה","נקרא":"נִקְרָא","לזה":"לָזֶה","איך":"אֵיךְ","כאן":"כַּאן","יש":"יֵשׁ","שלום":"שָׁלוֹם","חבר":"חָבֵר","אהבה":"אַהֲבָה","ספר":"סֵפֶר","ארץ":"אֶרֶץ","שמש":"שֶׁמֶשׁ","מים":"מַיִם","עין":"עַיִן","לחם":"לֶחֶם","ילד":"יֶלֶד","כלב":"כֶּלֶב","שולחן":"שֻׁלְחָן","כיסא":"כִּסֵּא","חלון":"חַלּוֹן","תפוח":"תַּפּוּחַ","פרח":"פֶּרַח","ירח":"יָרֵחַ","כוכב":"כּוֹכָב","מתנה":"מַתָּנָה","ילדים":"יְלָדִים","ספרים":"סְפָרִים","בתים":"בָּתִּים","פרחים":"פְרָחִים","כוכבים":"כּוֹכָבִים","שחקני":"שַׂחְקָנֵי","אשחק":"אֲשַׂחֵק","אחרת":"אַחֶרֶת","אולי":"אוּלַי","בכלל":"בִּכְלָל"};
+function autoNikud(text){
+  if (text == null) return text; let t = String(text);
+  if (!/[\u05D0-\u05EA]/.test(t)) return text;
+  t = t.replace(/אלוף\/ת/g, 'אַלּוּף/ת').replace(/תלמיד\/ת/g, 'תַּלְמִיד/ת').replace(/חוקר\/ת/g, 'חוֹקֵר/ת').replace(/מאזן\/ת/g, 'מַאֲזֵן/ת');
+  t = t.replace(/([\u05D0-\u05EA]{2,})/g, (w) => /[\u0591-\u05C7]/.test(w) ? w : (NIK_WORDS[w] || w));
+  return t;
+}
+function nikudDom(root){
+  try {
+    const el = root || document.body; if (!el) return;
+    if (typeof NodeFilter !== 'undefined' && document.createTreeWalker) {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+      while ((n = walker.nextNode())) { const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(p.nodeName)) continue; const v = autoNikud(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+    }
+    el.querySelectorAll && el.querySelectorAll('[placeholder]').forEach(e => { const v = autoNikud(e.getAttribute('placeholder')); if (v !== e.getAttribute('placeholder')) e.setAttribute('placeholder', v); });
+  } catch (e) {}
+}
+try { if (typeof CanvasRenderingContext2D !== 'undefined') { const _ft = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function(text, x, y, maxWidth) { return maxWidth === undefined ? _ft.call(this, autoNikud(text), x, y) : _ft.call(this, autoNikud(text), x, y, maxWidth); }; } } catch (e) {}
+try { const obs = new MutationObserver(() => nikudDom(document.body)); obs.observe(document.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
 
 // ---------------------------------------------------------------- renderer / scene
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: TEST });
@@ -483,7 +506,7 @@ function buildMonument() {
     g.fillStyle = '#d6cdff'; g.font = '500 40px Rubik, Arial'; g.fillText('בית הספר הממלכתי לתקשורת „אשלים” · אופקים', 1145, 364);
     g.beginPath(); g.moveTo(420, 438); g.lineTo(1145, 438); g.strokeStyle = 'rgba(255,209,102,.5)'; g.lineWidth = 3; g.stroke();
     g.fillStyle = '#ffd166'; g.font = '700 46px Rubik, Arial'; g.fillText('יוצר האפליקציה: אשר נחמני', 1145, 520);
-    g.fillStyle = '#b3a8e0'; g.font = '500 32px Rubik, Arial'; g.fillText('רפרנט חשיבה מחשובית ורובוטיקה · מדריך תקשוב מחוז דרום', 1145, 600);
+    g.fillStyle = '#b3a8e0'; g.font = '500 25px Rubik, Arial'; g.fillText('רפרנט חשיבה מחשובית ורובוטיקה · מדריך תקשוב מחוז דרום · מורה בבית הספר „אשלים” אופקים', 1145, 600);
   });
 
   // open book (a lectern facing the entrance)
@@ -1379,10 +1402,34 @@ function initWorld() {
   for (let k = 1; k <= 4; k++) paintStation(stations[k]);
   paintFinale();
 }
+function playAllWords(){ initAudio(); try { const old=window.__narrAudio; if(old){ old.pause(); old.currentTime=0; } const a=new Audio('audio/all_words.mp3'); window.__narrAudio=a; a.play().catch(()=>{}); } catch(e){} }
 function startPlay() {
   state.mode = 'play'; state.started = true;
   $('#loading').hidden = true; $('#start').hidden = true; $('#hud').hidden = false; $('#card').hidden = false;
   updateHud(); renderCard();
+}
+let vrOK = false;
+async function vrSupported() { try { return !!(navigator.xr && await navigator.xr.isSessionSupported('immersive-vr')); } catch (e) { return false; } }
+function closeVRNotice() { const n = $('#vrNotice'); if (n) n.hidden = true; }
+async function openVRNotice() {
+  const n = $('#vrNotice'); if (!n) { enterVR(); return; }
+  vrOK = await vrSupported();
+  const link = $('#vrnLink'); if (link) link.textContent = location.href.split('?')[0].split('#')[0];
+  const go = $('#vrnGo'), msg = $('#vrnMsg');
+  if (vrOK) {
+    msg.textContent = 'האתר מוכן להיפתח כעולם מציאות מדומה. זיהינו משקפי VR מחוברים – לחצו על הכפתור הצהוב כדי להיכנס עכשיו.';
+    go.textContent = '🥽 כניסה עכשיו למציאות מדומה';
+    go.onclick = async () => { closeVRNotice(); await enterVR(); };
+  } else {
+    msg.textContent = 'האתר מוכן כעולם VR! פתחו את הקישור בדפדפן של משקפי Meta Quest או במשקפי VR תומכי WebXR, ולחצו שם על כפתור המשקפיים. במחשב זה אפשר להמשיך במצב תלת־ממד במסך.';
+    go.textContent = '🥽 המשך במצב תלת־ממד במסך';
+    go.onclick = () => { closeVRNotice(); startPlay(); };
+  }
+  n.hidden = false;
+  try {
+    if ('Notification' in window && Notification.permission === 'default') await Notification.requestPermission();
+    if ('Notification' in window && Notification.permission === 'granted') new Notification('עולם השפה העברית – מוכן ל-VR', { body: 'פתחו את האתר במשקפי המציאות המדומה' });
+  } catch (e) {}
 }
 async function enterVR() {
   const st = $('#status');
@@ -1460,13 +1507,15 @@ async function boot() {
     rig.position.set(0, 0, 9.6); look.yaw = 0; look.pitch = 0.05;
     camera.position.set(0, EYE, 0); camera.rotation.set(look.pitch, look.yaw, 0);
     state.mode = 'ready';
+    nikudDom(document.body);
     $('#loading').hidden = true; $('#start').hidden = false;
     $('#btnScreen').onclick = () => { initAudio(); startPlay(); };
     $('#nameIn').oninput = (e) => { state.name = e.target.value.slice(0, 24); };
     $('#bNext').onclick = () => gNext();
     $('#bSound').onclick = () => setSound(!state.sound);
+    const bl=$('#bListen'); if(bl) bl.onclick=playAllWords; const bl2=$('#btnListen'); if(bl2) bl2.onclick=playAllWords;
     $('#bHelp').onclick = () => { const h = $('#helpCard'); h.hidden = !h.hidden; };
-    if (navigator.xr && await navigator.xr.isSessionSupported('immersive-vr').catch(() => false)) { const b = $('#btnVR'); b.hidden = false; b.onclick = enterVR; }
+    $('#btnVR').onclick = openVRNotice; $('#vrnScreen').onclick = () => { closeVRNotice(); startPlay(); };
     window.addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < innerHeight ? 86 : 70; camera.updateProjectionMatrix(); });
     renderer.setAnimationLoop(updateFrame);
     window.__ivrit = { state, stations, goStation, enterStation, answerChoice, tileClick, get finale() { return finale; }, collectLetter, hidden };

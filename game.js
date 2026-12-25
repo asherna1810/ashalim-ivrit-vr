@@ -23,7 +23,7 @@ function autoNikud(text){
   if (text == null) return text; let t = String(text);
   if (!/[\u05D0-\u05EA]/.test(t)) return text;
   t = t.replace(/אלוף\/ת/g, 'אַלּוּף/ת').replace(/תלמיד\/ת/g, 'תַּלְמִיד/ת').replace(/חוקר\/ת/g, 'חוֹקֵר/ת').replace(/מאזן\/ת/g, 'מַאֲזֵן/ת');
-  t = t.replace(/([\u05D0-\u05EA]{2,})/g, (w) => /[\u0591-\u05C7]/.test(w) ? w : (NIK_WORDS[w] || w));
+  t = t.replace(/([\u05D0-\u05EA][\u05D0-\u05EA\u0591-\u05C7]*)/g, (w) => /[\u0591-\u05C7]/.test(w) ? w : (NIK_WORDS[w] || w));
   return t;
 }
 function nikudDom(root){

@@ -62,6 +62,7 @@ h1 span{background:linear-gradient(90deg,#ffd166,#ff9bd0 55%,#8ce7ff);-webkit-ba
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .big{border:0;border-radius:999px;padding:16px 34px;font:700 22px Rubik,Arial;cursor:pointer;box-shadow:0 6px 0 #b57f12,0 16px 30px rgba(0,0,0,.3);background:linear-gradient(180deg,#ffe08a,#ffc44d);color:#25164a;transition:transform .12s}
 .big.alt{background:rgba(255,255,255,.94);color:#2a1b5e;box-shadow:0 6px 0 #9d94c8,0 16px 30px rgba(0,0,0,.28)}
+.big.listen{background:rgba(140,231,255,.16);color:#dff7ff;box-shadow:0 6px 0 #2f6f85,0 16px 30px rgba(0,0,0,.28);font-size:19px;padding:13px 24px}
 .big:active{transform:translateY(4px)}
 .big:focus-visible,.hbtns button:focus-visible,#card button:focus-visible{outline:3px solid #8ce7ff;outline-offset:3px}
 #status{min-height:22px;margin:10px 0 0;font-size:15px;color:#cfc8f2}
@@ -109,6 +110,17 @@ body.xr #start{display:none!important}
   #cText{font-size:15.5px}
   #cOpts button{font-size:18px}
 }
+
+/* ---------- VR notice ---------- */
+#vrNotice{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(5,3,24,.72);backdrop-filter:blur(7px)}
+#vrNotice .vn{max-width:520px;width:100%;background:linear-gradient(180deg,#251b66,#171046);border:1px solid rgba(255,255,255,.22);border-radius:26px;padding:24px 22px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.55);color:#fff}
+#vrNotice .vn .ico{font-size:54px;line-height:1.1;margin-bottom:6px}
+#vrNotice h2{margin:4px 0 8px;font-size:26px;font-weight:700;color:#ffd166}
+#vrNotice p{margin:8px 0;font-size:17px;line-height:1.65;color:#e9e5ff}
+#vrNotice .vn small{display:block;direction:ltr;font-size:14px;color:#b9f0dc;background:rgba(0,0,0,.25);border-radius:12px;padding:8px 10px;margin:10px 0;word-break:break-all}
+#vrNotice .vn button{width:100%;margin-top:10px;border:0;border-radius:14px;padding:13px;font:700 18px Rubik,Arial;cursor:pointer}
+#vrNotice .go{background:linear-gradient(180deg,#ffe08a,#ffc44d);color:#25164a}
+#vrNotice .alt2{background:rgba(255,255,255,.12);color:#fff}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
@@ -145,15 +157,16 @@ body.xr #start{display:none!important}
       <input id="nameIn" type="text" maxlength="24" autocomplete="off" placeholder="לדוגמה: נועה" aria-label="שם התלמיד או התלמידה">
     </div>
     <div class="btns">
-      <button id="btnVR" class="big" hidden>🥽 כניסה למציאות מדומה</button>
+      <button id="btnVR" class="big">🥽 כניסה עם משקפי מציאות מדומה</button>
       <button id="btnScreen" class="big alt">👀 כניסה בלי משקפיים</button>
+      <button id="btnListen" class="big listen">🎧 הקראה של כל המילים</button>
     </div>
     <p id="status" role="status"></p>
     <div class="how">
       <div><b>במשקפי VR:</b> מכוונים קרן为重点 • הדק = בחירה • מכוונים לרצפה והדק = קפיצה למקום • ג׳ויסטיק ימין = סיבוב • כפתור A = התחנה הבאה</div>
       <div><b>במסך:</b> גוררים להסתכל • WASD או לחצו על הרצפה כדי ללכת • לוחצים על התשובות בכרטיס התחתון או בעולם • N = התחנה הבאה</div>
     </div>
-    <p class="credit">יוצר האפליקציה: אשר נחמני<small>רפרנט חשיבה מחשובית ורובוטיקה · מדריך תקשוב מחוז דרום</small></p>
+    <p class="credit">יוצר האפליקציה: אשר נחמני<small>רפרנט חשיבה מחשובית ורובוטיקה · מדריך תקשוב מחוז דרום · מורה בבית הספר „אשלים” אופקים</small></p>
   </div>
 </main>
 
@@ -161,6 +174,7 @@ body.xr #start{display:none!important}
   <div class="box" id="hBadges"></div>
   <div class="box" id="hWhere"></div>
   <div class="hbtns">
+    <button id="bListen">🎧 הקראה</button>
     <button id="bNext">התחנה הבאה ◀</button>
     <button id="bSound" aria-label="צליל">🔊</button>
     <button id="bHelp" aria-label="עזרה">?</button>
@@ -183,6 +197,17 @@ body.xr #start{display:none!important}
   <b>במסך:</b> גוררים להסתכל • WASD/חצים להליכה • לחיצה על הרצפה = הליכה לשם • N = התחנה הבאה • P = הקודמת • M = צליל • 1–4 = תחנה • 0 = התעודה<br>
   <b>בכל תחנה:</b> קוראים את השאלה ובוחרים את התשובה הנכונה מבין שלוש האפשרויות. בכל תשובה נכונה מקבלים אות. אחרי 4 אותות ממתינה התעודה בבמה שליד במה המרכזית.
 </div>
+<div id="vrNotice" hidden role="dialog" aria-modal="true" aria-labelledby="vrnTitle">
+  <div class="vn">
+    <div class="ico">🥽✨</div>
+    <h2 id="vrnTitle">התראת פתיחת עולם VR</h2>
+    <p id="vrnMsg">האתר מוכן להיפתח כעולם מציאות מדומה. פתחו את הקישור במשקפי Meta Quest או במשקפי VR תומכי WebXR, ולחצו על כפתור המשקפיים כדי להיכנס.</p>
+    <small id="vrnLink">https://asherna1810.github.io/ashalim-ivrit-vr/</small>
+    <button class="go" id="vrnGo">🥽 כניסה עכשיו למציאות מדומה</button>
+    <button class="alt2" id="vrnScreen">👀 המשך במצב תלת־ממד במסך</button>
+  </div>
+</div>
+
 <div id="err" hidden></div>
 
 <script>

@@ -301,7 +301,20 @@ body.touch #joy{display:block}
 <div id="veil"><div class="card" id="card"></div></div>
 <canvas id="fireworks"></canvas>
 <div id="toast"></div>
+<div id="errbox" style="display:none;position:fixed;inset-inline:0;bottom:0;z-index:99;background:#7a1030;color:#fff;font:600 .9rem Rubik,sans-serif;padding:.8rem 1rem;text-align:center"></div>
 
+<script>
+window.addEventListener("error", function(e){
+  var d=document.getElementById("errbox"); if(!d) return;
+  d.style.display="block";
+  d.textContent="שגיאה בטעינת העולם: "+(e.message||"לא ידוע")+" · נסו לרענן את העמוד";
+});
+window.addEventListener("unhandledrejection", function(e){
+  var d=document.getElementById("errbox"); if(!d) return;
+  d.style.display="block";
+  d.textContent="שגיאה: "+((e.reason&&e.reason.message)||e.reason||"לא ידוע");
+});
+</script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

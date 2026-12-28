@@ -349,7 +349,7 @@ const waterMat = new THREE.ShaderMaterial({
 /* ---------------- props ---------------- */
 function shadowize(m, cast = true, receive = true) { m.castShadow = cast; m.receiveShadow = receive; return m; }
 
-function makeWindow(w = 0.9, h = 1.5) {
+function makeWindowLegacy(w = 0.9, h = 1.5) {
   const g = new THREE.Group();
   const frame = new THREE.Mesh(new THREE.BoxGeometry(w + 0.22, h + 0.22, 0.12), M.gold);
   const glass = new THREE.Mesh(new THREE.PlaneGeometry(w, h), M.glassWarm);
@@ -434,7 +434,7 @@ function makePalm(x, z, s = 1) {
   return g;
 }
 
-function makeLantern(x, y, z, color = 0xffb45c, light = false) {
+function makeLanternLegacy(x, y, z, color = 0xffb45c, light = false) {
   const g = new THREE.Group(); g.position.set(x, y, z);
   const body = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 10),
     new THREE.MeshStandardMaterial({ color: 0xfff0c9, emissive: color, emissiveIntensity: 3.2, roughness: 0.3 }));

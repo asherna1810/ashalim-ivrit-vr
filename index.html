@@ -230,6 +230,8 @@ body.touch #joy{display:block}
   .logo{width:min(150px,44vw)}
 }
 @media (prefers-reduced-motion:reduce){.aurora i{animation:none}#grain{animation:none}}
+#entry{overflow-y:auto}
+@media (max-height:720px){.entry-card{padding:1.1rem}.logo{width:120px}h1.title{font-size:2rem}}
 </style>
 </head>
 <body>
@@ -315,6 +317,6 @@ window.addEventListener("unhandledrejection", function(e){
   d.textContent="שגיאה: "+((e.reason&&e.reason.message)||e.reason||"לא ידוע");
 });
 </script>
-<script type="module" src="app.js"></script>
+<script type="module" src="app2.js"></script>
 </body>
 </html>
